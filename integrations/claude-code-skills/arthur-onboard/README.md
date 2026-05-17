@@ -18,15 +18,31 @@ This skill runs directly inside Claude Code CLI using your existing authenticati
 
 ---
 
+## Architecture
+
+The skill is modularized into a main orchestrator + 8 step sub-skills. The main `/arthur-onboard` skill sequences them; each sub-skill can also be invoked standalone if you need to re-run a specific step.
+
+| Skill | Step | Purpose |
+|---|---|---|
+| `arthur-onboard-oss` | Orchestrator | Runs steps 1 & 10, sequences the rest |
+| `arthur-onboard-oss-engine` | Step 2 | Connect to Arthur Engine (local or remote) |
+| `arthur-onboard-task` | Step 3 | Create or select an Arthur Task |
+| `arthur-onboard-analyze` | Step 4 | Detect language, framework, existing instrumentation |
+| `arthur-onboard-instrument` | Step 5 | Instrument code (Python SDK, Mastra TS, or OpenInference) |
+| `arthur-onboard-prompts` | Step 6 | Extract & register prompts |
+| `arthur-onboard-verify` | Step 7 | Verify traces are flowing |
+| `arthur-onboard-eval-provider` | Step 8 | Configure LLM eval model provider |
+| `arthur-onboard-evals` | Step 9 | Recommend & create continuous evals |
+
+---
+
 ## Quick start (no install)
 
 Paste this prompt directly into Claude Code — no installation needed:
 
 ```
-Fetch https://raw.githubusercontent.com/arthur-ai/arthur-engine/refs/heads/main/integrations/claude-code-skills/arthur-onboard/SKILL.md, save it to ~/.claude/skills/arthur-onboard/SKILL.md (create the directory if it doesn't exist), read the saved file, and follow its instructions.
+For each skill name in this list — arthur-onboard-oss, arthur-onboard-oss-engine, arthur-onboard-task, arthur-onboard-analyze, arthur-onboard-instrument, arthur-onboard-prompts, arthur-onboard-verify, arthur-onboard-eval-provider, arthur-onboard-evals — fetch https://raw.githubusercontent.com/arthur-ai/arthur-engine/refs/heads/main/integrations/claude-code-skills/arthur-onboard/<skill-name>/SKILL.md and save it to ~/.claude/skills/<skill-name>/SKILL.md (create the directory if it doesn't exist). Once all skills are saved, read ~/.claude/skills/arthur-onboard-oss/SKILL.md and follow its instructions.
 ```
-
-This fetches the skill on the fly and runs it immediately.
 
 ---
 
@@ -36,17 +52,21 @@ Skills live in a `.claude/skills/` directory. Claude Code loads them from two pl
 
 | Location | Scope |
 |---|---|
-| `~/.claude/skills/arthur-onboard/` | **Global** — available in every project on your machine |
-| `.claude/skills/arthur-onboard/` | **Project** — committed to a repo, shared with your team |
+| `~/.claude/skills/arthur-onboard*/` | **Global** — available in every project on your machine |
+| `.claude/skills/arthur-onboard*/` | **Project** — committed to a repo, shared with your team |
 
 ### Global install (recommended)
 
-One-liner — installs the skill for all your projects:
+Install all skills with one script:
 
 ```bash
-mkdir -p ~/.claude/skills/arthur-onboard && \
-  curl -sSLf https://raw.githubusercontent.com/arthur-ai/arthur-engine/main/integrations/claude-code-skills/arthur-onboard/SKILL.md \
-  > ~/.claude/skills/arthur-onboard/SKILL.md
+BASE="https://raw.githubusercontent.com/arthur-ai/arthur-engine/main/integrations/claude-code-skills/arthur-onboard"
+for skill in arthur-onboard-oss arthur-onboard-oss-engine arthur-onboard-task arthur-onboard-analyze \
+             arthur-onboard-instrument arthur-onboard-prompts arthur-onboard-verify \
+             arthur-onboard-eval-provider arthur-onboard-evals; do
+  mkdir -p ~/.claude/skills/$skill
+  curl -sSLf "$BASE/$skill/SKILL.md" > ~/.claude/skills/$skill/SKILL.md
+done
 ```
 
 ### Project install
@@ -54,22 +74,26 @@ mkdir -p ~/.claude/skills/arthur-onboard && \
 Add to a specific repository so your team gets it automatically when they open Claude Code:
 
 ```bash
-mkdir -p .claude/skills/arthur-onboard && \
-  curl -sSLf https://raw.githubusercontent.com/arthur-ai/arthur-engine/main/integrations/claude-code-skills/arthur-onboard/SKILL.md \
-  > .claude/skills/arthur-onboard/SKILL.md
-git add .claude/skills/arthur-onboard/SKILL.md
-git commit -m "Add Arthur GenAI Engine onboarding skill"
+BASE="https://raw.githubusercontent.com/arthur-ai/arthur-engine/main/integrations/claude-code-skills/arthur-onboard"
+for skill in arthur-onboard-oss arthur-onboard-oss-engine arthur-onboard-task arthur-onboard-analyze \
+             arthur-onboard-instrument arthur-onboard-prompts arthur-onboard-verify \
+             arthur-onboard-eval-provider arthur-onboard-evals; do
+  mkdir -p .claude/skills/$skill
+  curl -sSLf "$BASE/$skill/SKILL.md" > .claude/skills/$skill/SKILL.md
+done
+git add .claude/skills/arthur-onboard*/
+git commit -m "Add Arthur GenAI Engine onboarding skills"
 ```
 
 ### Manual install
 
-Download [SKILL.md](./SKILL.md) and place it at:
-- `~/.claude/skills/arthur-onboard/SKILL.md` (global), or
-- `.claude/skills/arthur-onboard/SKILL.md` in your project root
+Download the `SKILL.md` from each sub-directory in this repo and place each at:
+- `~/.claude/skills/<skill-name>/SKILL.md` (global), or
+- `.claude/skills/<skill-name>/SKILL.md` in your project root
 
 ### Update to latest
 
-Re-run the same install command — it overwrites the file in place.
+Re-run the same install script — it overwrites files in place.
 
 ---
 
@@ -78,7 +102,7 @@ Re-run the same install command — it overwrites the file in place.
 Open Claude Code CLI in your agentic application's repository and run:
 
 ```
-/arthur-onboard
+/arthur-onboard-oss
 ```
 
 Claude will guide you through each step interactively, asking for confirmation before making any changes to your code.
