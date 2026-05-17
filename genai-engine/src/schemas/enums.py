@@ -219,3 +219,10 @@ class EvalType(str, Enum):
     PII_V1 = "pii_v1"
     TOXICITY = "toxicity"
     PROMPT_INJECTION = "prompt_injection"
+
+
+class LLMMetadataSortField(str, Enum):
+    """Sort field options for the LLM evals/prompts metadata list endpoints."""
+
+    NAME = "name"
+    LATEST_VERSION_CREATED_AT = "latest_version_created_at"

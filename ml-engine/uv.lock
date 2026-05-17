@@ -1,6 +1,14 @@
 version = 1
-revision = 2
+revision = 3
 requires-python = "==3.13.*"
+
+[options]
+exclude-newer = "2026-05-10T14:54:35.914497Z"
+exclude-newer-span = "P3D"
+
+[options.exclude-newer-package]
+arthur-client = false
+arthur-common = false
 
 [[package]]
 name = "aiobotocore"
@@ -116,7 +124,7 @@ wheels = [
 
 [[package]]
 name = "arthur-client"
-version = "1.4.2130"
+version = "1.4.2139"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "authlib" },
@@ -128,14 +136,14 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ef/cf/0dd41e0aab2465eb0537ce988b6eaacf86867c5908458e404f38ce4997dc/arthur_client-1.4.2130.tar.gz", hash = "sha256:2768abe49f6e5a0fd9fb07f5f95f5cc45d633c911c4bf3c5dda02d0f542bfb0f", size = 393037, upload-time = "2026-05-07T13:24:25.473Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/34/e4/58b4c0e60a6451a0874c6fe92c8ca39e2781a1cd437dbcd032fefcb5d19b/arthur_client-1.4.2139.tar.gz", hash = "sha256:c49994502068be3b0dd84d10f366b54481dc0e703640926e3434f17da3bf8fe3", size = 394345, upload-time = "2026-05-13T14:26:05.38Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/4c/1d/6219364e8a99ea23c146d84683afb5fa68979adbd966a64f79b107f0e60e/arthur_client-1.4.2130-py3-none-any.whl", hash = "sha256:890d776e12fd4ac56afd16b6c1c9b54f29795744368fd27bfac6a771119b183d", size = 1452317, upload-time = "2026-05-07T13:24:27.14Z" },
+    { url = "https://files.pythonhosted.org/packages/70/a1/12960366962bb9b09bb9a7ae8c738d119188f0b00bb9e74233b3bdd2efa9/arthur_client-1.4.2139-py3-none-any.whl", hash = "sha256:3cdc75cb6bc88dde13c6699c3fe955d4b09d5c4dfc01a7fd785e66581859e6d8", size = 1456560, upload-time = "2026-05-13T14:26:06.815Z" },
 ]
 
 [[package]]
 name = "arthur-common"
-version = "2.4.58"
+version = "2.4.59"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "datasketches" },
@@ -151,9 +159,9 @@ dependencies = [
     { name = "types-requests" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/25/bd/102c0958b3caaa40ec46d18b4a3018cafc679ae7ff83a678b2d9121b7f0e/arthur_common-2.4.58.tar.gz", hash = "sha256:e61dedb6d31e1d855128ba7e918d5445abbc45ba65a44620aa6a081c23eca2c9", size = 14636286, upload-time = "2026-05-01T15:20:24.033Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/37/7f/87ee6fd469ad519c74a0a0f8f5c8c78709fe215baa3e2817184b58e5bc36/arthur_common-2.4.59.tar.gz", hash = "sha256:e32a44411486a5b40e94ecf07c2b0cb435920e44795d14e3e783005a5cef1039", size = 14636316, upload-time = "2026-05-11T19:04:01.622Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/27/8b/1eebe1bc7d91690545028790a9f5ba0d63b4ba9c3669affa3f8735a88542/arthur_common-2.4.58-py3-none-any.whl", hash = "sha256:065a0cf358bc9523da3fd3159594045fa71fab96578964405cf2c44d291cf3be", size = 85917, upload-time = "2026-05-01T15:20:22.092Z" },
+    { url = "https://files.pythonhosted.org/packages/09/3c/2a8f929163edc32f410f17eb29748eac1b05dbd658770029e00c5d575c0e/arthur_common-2.4.59-py3-none-any.whl", hash = "sha256:2cbae01652a339a8d60e33070be6a19d77471f04c3156ecb9c56374b5a1e6224", size = 85954, upload-time = "2026-05-11T19:03:59.964Z" },
 ]
 
 [[package]]
@@ -884,9 +892,7 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/0c/58/fc576f99037ce19c5aa16628e4c3226b6d1419f72a62c79f5f40576e6eb3/greenlet-3.5.0-cp313-cp313-macosx_11_0_universal2.whl", hash = "sha256:5a5ed18de6a0f6cc7087f1563f6bd93fc7df1c19165ca01e9bde5a5dc281d106", size = 285066, upload-time = "2026-04-27T12:23:05.033Z" },
     { url = "https://files.pythonhosted.org/packages/4a/ba/b28ddbe6bfad6a8ac196ef0e8cff37bc65b79735995b9e410923fffeeb70/greenlet-3.5.0-cp313-cp313-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:3a717fbc46d8a354fa675f7c1e813485b6ba3885f9bef0cd56e5ba27d758ff5b", size = 604414, upload-time = "2026-04-27T12:52:42.358Z" },
     { url = "https://files.pythonhosted.org/packages/09/06/4b69f8f0b67603a8be2790e55107a190b376f2627fe0eaf5695d85ffb3cd/greenlet-3.5.0-cp313-cp313-manylinux_2_24_ppc64le.manylinux_2_28_ppc64le.whl", hash = "sha256:ddc090c5c1792b10246a78e8c2163ebbe04cf877f9d785c230a7b27b39ad038e", size = 617349, upload-time = "2026-04-27T12:59:43.32Z" },
-    { url = "https://files.pythonhosted.org/packages/6a/15/a643b4ecd09969e30b8a150d5919960caae0abe4f5af75ab040b1ab85e78/greenlet-3.5.0-cp313-cp313-manylinux_2_24_s390x.manylinux_2_28_s390x.whl", hash = "sha256:4964101b8585c144cbda5532b1aa644255126c08a265dae90c16e7a0e63aaa9d", size = 623234, upload-time = "2026-04-27T13:02:40.611Z" },
     { url = "https://files.pythonhosted.org/packages/8a/17/a3918541fd0ddefe024a69de6d16aa7b46d36ac19562adaa63c7fa180eff/greenlet-3.5.0-cp313-cp313-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl", hash = "sha256:2094acd54b272cb6eae8c03dd87b3fa1820a4cef18d6889c378d503500a1dc13", size = 613927, upload-time = "2026-04-27T12:25:30.28Z" },
-    { url = "https://files.pythonhosted.org/packages/77/18/3b13d5ef1275b0ffaf933b05efa21408ac4ca95823c7411d79682e4fdcff/greenlet-3.5.0-cp313-cp313-manylinux_2_39_riscv64.whl", hash = "sha256:7022615368890680e67b9965d33f5773aade330d5343bbe25560135aaa849eae", size = 425243, upload-time = "2026-04-27T13:05:15.689Z" },
     { url = "https://files.pythonhosted.org/packages/ee/e1/bd0af6213c7dd33175d8a462d4c1fe1175124ebed4855bc1475a5b5242c2/greenlet-3.5.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:5e05ba267789ea87b5a155cf0e810b1ab88bf18e9e8740813945ceb8ee4350ba", size = 1570893, upload-time = "2026-04-27T12:53:29.483Z" },
     { url = "https://files.pythonhosted.org/packages/9b/2a/0789702f864f5382cb476b93d7a9c823c10472658102ccd65f415747d2e2/greenlet-3.5.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:0ecec963079cd58cbd14723582384f11f166fd58883c15dcbfb342e0bc9b5846", size = 1636060, upload-time = "2026-04-27T12:25:28.845Z" },
     { url = "https://files.pythonhosted.org/packages/b2/8f/22bf9df92bbff0eb07842b60f7e63bf7675a9742df628437a9f02d09137f/greenlet-3.5.0-cp313-cp313-win_amd64.whl", hash = "sha256:728d9667d8f2f586644b748dbd9bb67e50d6a9381767d1357714ea6825bb3bf5", size = 238740, upload-time = "2026-04-27T12:24:01.341Z" },
@@ -1309,7 +1315,7 @@ wheels = [
 
 [[package]]
 name = "ml-engine"
-version = "2.1.550"
+version = "2.1.554"
 source = { editable = "." }
 dependencies = [
     { name = "arthur-client" },
@@ -1366,8 +1372,8 @@ linters = [
 
 [package.metadata]
 requires-dist = [
-    { name = "arthur-client", specifier = "==1.4.2130" },
-    { name = "arthur-common", specifier = "==2.4.58" },
+    { name = "arthur-client", specifier = "==1.4.2139" },
+    { name = "arthur-common", specifier = "==2.4.59" },
     { name = "croniter", specifier = "==6.0.0" },
     { name = "databricks-sdk", specifier = ">=0.84.0,<1" },
     { name = "databricks-sqlalchemy", specifier = ">=2.0,<3" },
