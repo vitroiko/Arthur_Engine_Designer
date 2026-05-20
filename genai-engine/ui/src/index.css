@@ -1,10 +1,299 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================
+   Arthur Design System — CSS Custom Properties
+   Source: tokens.json v2.0.0 + colors_and_type.css v2.0
+   Stack: Tailwind v4 + MUI v7
+   Font: Geist Sans + Geist Mono
+   ============================================================ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+
+  /* ── color.primitive — Blue ── */
+  --color-blue-50:  #EFF6FF;
+  --color-blue-100: #DBEAFE;
+  --color-blue-200: #BFDBFE;
+  --color-blue-300: #93C5FD;
+  --color-blue-400: #3B82F6;
+  --color-blue-500: #2563EB;
+  --color-blue-600: #1D4ED8;
+  --color-blue-700: #1E40AF;
+  --color-blue-800: #1E3A8A;
+  --color-blue-900: #172554;
+
+  /* ── color.primitive — Purple ── */
+  --color-purple-50:  #F5F3FF;
+  --color-purple-100: #EDE9FE;
+  --color-purple-200: #DDD6FE;
+  --color-purple-300: #C4B5FD;
+  --color-purple-400: #A78BFA;
+  --color-purple-500: #8B5CF6;
+  --color-purple-600: #7C3AED;
+  --color-purple-700: #6D28D9;
+  --color-purple-800: #5B21B6;
+  --color-purple-900: #4C1D95;
+
+  /* ── color.primitive — Gray ── */
+  --color-gray-0:   #FFFFFF;
+  --color-gray-50:  #F9FAFB;
+  --color-gray-100: #F3F4F6;
+  --color-gray-200: #E5E7EB;
+  --color-gray-300: #D1D5DB;
+  --color-gray-400: #9CA3AF;
+  --color-gray-500: #6B7280;
+  --color-gray-600: #4B5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1F2937;
+  --color-gray-900: #111827;
+
+  /* ── color.primitive — Green ── */
+  --color-green-50:  #ECFDF5;
+  --color-green-100: #D1FAE5;
+  --color-green-200: #A7F3D0;
+  --color-green-300: #6EE7B7;
+  --color-green-400: #34D399;
+  --color-green-500: #10B981;
+  --color-green-600: #059669;
+  --color-green-700: #047857;
+  --color-green-800: #065F46;
+  --color-green-900: #064E3B;
+
+  /* ── color.primitive — Amber ── */
+  --color-amber-50:  #FFFBEB;
+  --color-amber-100: #FEF3C7;
+  --color-amber-200: #FDE68A;
+  --color-amber-300: #FCD34D;
+  --color-amber-400: #FBBF24;
+  --color-amber-500: #F59E0B;
+  --color-amber-600: #D97706;
+  --color-amber-700: #B45309;
+  --color-amber-800: #92400E;
+  --color-amber-900: #78350F;
+
+  /* ── color.primitive — Red ── */
+  --color-red-50:  #FEF2F2;
+  --color-red-100: #FEE2E2;
+  --color-red-200: #FECACA;
+  --color-red-300: #FCA5A5;
+  --color-red-400: #F87171;
+  --color-red-500: #EF4444;
+  --color-red-600: #DC2626;
+  --color-red-700: #B91C1C;
+  --color-red-800: #991B1B;
+  --color-red-900: #7F1D1D;
+
+  /* ── color.primitive — Sky ── */
+  --color-sky-50:  #F0F9FF;
+  --color-sky-100: #E0F2FE;
+  --color-sky-200: #BAE6FD;
+  --color-sky-300: #7DD3FC;
+  --color-sky-400: #38BDF8;
+  --color-sky-500: #0EA5E9;
+  --color-sky-600: #0284C7;
+  --color-sky-700: #0369A1;
+  --color-sky-800: #075985;
+  --color-sky-900: #0C4A6E;
+
+  /* ── color.semantic — Primary (blue) ── */
+  --primary:          #2563EB;
+  --primary-lightest: #EFF6FF;
+  --primary-light:    #93C5FD;
+  --primary-hover:    #1D4ED8;
+  --primary-dark:     #1E40AF;
+  --primary-contrast: #FFFFFF;
+
+  /* ── color.semantic — Secondary (purple brand) ── */
+  --secondary:          #7C3AED;
+  --secondary-lightest: #F5F3FF;
+  --secondary-light:    #A78BFA;
+  --secondary-hover:    #6D28D9;
+  --secondary-dark:     #5B21B6;
+  --secondary-contrast: #FFFFFF;
+
+  /* ── color.semantic — Functional ── */
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error:   #EF4444;
+  --info:    #0EA5E9;
+
+  /* ── color.semantic — Text ── */
+  --text-primary:   #111827;
+  --text-secondary: #6B7280;
+  --text-tertiary:  #9CA3AF;
+  --text-disabled:  #9CA3AF;
+  --text-inverse:   #FFFFFF;
+  --text-mono:      #6B7280;
+  --text-link:      #2563EB;
+  --text-link-hover:#1D4ED8;
+
+  /* ── color.semantic — Background ── */
+  --bg-default:  #FFFFFF;
+  --bg-paper:    #FFFFFF;
+  --bg-subtle:   #F9FAFB;
+  --bg-muted:    #F3F4F6;
+  --bg-overlay:  rgba(0, 0, 0, 0.5);
+
+  /* ── color.semantic — Border ── */
+  --border-default: #E5E7EB;
+  --border-subtle:  #F3F4F6;
+  --border-strong:  #D1D5DB;
+  --border-focus:   #3B82F6;
+  --border-error:   #EF4444;
+
+  /* ── color.metric — Arthur-specific semantic colors ── */
+  --metric-traces:      #3B82F6;
+  --metric-traces-bg:   #EFF6FF;
+  --metric-tokens:      #7C3AED;
+  --metric-tokens-bg:   #F5F3FF;
+  --metric-cost:        #F59E0B;
+  --metric-cost-bg:     #FFFBEB;
+  --metric-evals:       #0EA5E9;
+  --metric-evals-bg:    #F0F9FF;
+  --metric-success:     #10B981;
+  --metric-success-bg:  #ECFDF5;
+
+  /* ── color.status ── */
+  --status-enabled:  #10B981;
+  --status-disabled: #9CA3AF;
+  --status-inactive: #9CA3AF;
+  --status-active:   #1D4ED8;
+  --status-error:    #EF4444;
+
+  /* ── Typography ── */
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", "Menlo", "Consolas", monospace;
   --font-geist-sans: "Geist", sans-serif;
   --font-geist-mono: "Geist Mono", monospace;
+
+  /* ── Type Scale ── */
+  --fs-xs:      11px;
+  --fs-sm:      12px;
+  --fs-base:    14px;
+  --fs-md:      15px;
+  --fs-lg:      16px;
+  --fs-xl:      18px;
+  --fs-2xl:     20px;
+  --fs-3xl:     24px;
+  --fs-4xl:     28px;
+  --fs-5xl:     32px;
+  --fs-display: 40px;
+
+  /* ── Font Weights ── */
+  --fw-light:    300;
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+  --fw-extrabold:800;
+
+  /* ── Line Heights ── */
+  --lh-none:    1;
+  --lh-tight:   1.25;
+  --lh-snug:    1.375;
+  --lh-normal:  1.5;
+  --lh-relaxed: 1.625;
+  --lh-loose:   2;
+
+  /* ── Letter Spacing ── */
+  --ls-tighter: -0.05em;
+  --ls-tight:   -0.025em;
+  --ls-normal:  0;
+  --ls-wide:    0.025em;
+  --ls-wider:   0.05em;
+  --ls-widest:  0.1em;
+
+  /* ── Spacing (8pt grid) ── */
+  --space-0:    0;
+  --space-px:   1px;
+  --space-0_5:  2px;
+  --space-1:    4px;
+  --space-1_5:  6px;
+  --space-2:    8px;
+  --space-2_5:  10px;
+  --space-3:    12px;
+  --space-3_5:  14px;
+  --space-4:    16px;
+  --space-5:    20px;
+  --space-6:    24px;
+  --space-7:    28px;
+  --space-8:    32px;
+  --space-9:    36px;
+  --space-10:   40px;
+  --space-12:   48px;
+  --space-16:   64px;
+  --space-20:   80px;
+  --space-24:   96px;
+
+  /* ── Border Radius ── */
+  --radius-none: 0px;
+  --radius-sm:   2px;
+  --radius-base: 4px;
+  --radius-md:   6px;
+  --radius-lg:   8px;
+  --radius-xl:   12px;
+  --radius-2xl:  16px;
+  --radius-3xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── Shadows ── */
+  --shadow-none:  none;
+  --shadow-xs:    0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.10);
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.08);
+  --shadow-md:    0 4px 6px rgba(0,0,0,0.07), 0 10px 15px rgba(0,0,0,0.10);
+  --shadow-lg:    0 10px 25px rgba(0,0,0,0.12), 0 20px 48px rgba(0,0,0,0.10);
+  --shadow-xl:    0 25px 50px rgba(0,0,0,0.15), 0 40px 80px rgba(0,0,0,0.12);
+  --shadow-inner: inset 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-focus: 0 0 0 3px rgba(59,130,246,0.15);
+  --shadow-focus-error: 0 0 0 3px rgba(239,68,68,0.15);
+
+  /* ── Motion ── */
+  --dur-instant:  0ms;
+  --dur-fast:     100ms;
+  --dur-normal:   200ms;
+  --dur-moderate: 300ms;
+  --dur-slow:     400ms;
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:     cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out:  cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Z-index ── */
+  --z-hide:     -1;
+  --z-base:     0;
+  --z-raised:   1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  400;
+  --z-modal:    500;
+  --z-popover:  600;
+  --z-toast:    800;
+  --z-tooltip:  900;
+
+  /* ── Layout ── */
+  --sidebar-width: 220px;
+  --nav-height:    64px;
+  --content-max:   1280px;
+
+  /* Compatibility aliases */
+  --background: var(--bg-default);
+  --foreground: var(--text-primary);
+}
+
+.dark {
+  --bg-default:  #111827;
+  --bg-paper:    #1F2937;
+  --bg-subtle:   #0a0a0a;
+  --bg-muted:    #1F2937;
+  --text-primary:   #F9FAFB;
+  --text-secondary: #9CA3AF;
+  --text-tertiary:  #6B7280;
+  --border-default: #374151;
+  --border-subtle:  #1F2937;
+  --border-strong:  #4B5563;
+  --background: var(--bg-default);
+  --foreground: var(--text-primary);
 }
 
 @theme inline {
@@ -14,21 +303,52 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base Reset ── */
+*, *::before, *::after { box-sizing: border-box; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   margin: 0;
   min-height: 100vh;
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.root {
-  isolation: isolate;
+a {
+  color: var(--text-link);
+  text-decoration: none;
+  font-weight: var(--fw-medium);
+}
+a:hover { text-decoration: underline; }
+
+button { font: inherit; cursor: pointer; }
+
+.root { isolation: isolate; }
+
+/* ── Utility: mono text ── */
+.mono { font-family: var(--font-mono); }
+
+/* ── Semantic typography helpers ── */
+.text-metric {
+  font-size: var(--fs-4xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  letter-spacing: var(--ls-tight);
+  font-variant-numeric: tabular-nums;
+}
+.text-metric-lg {
+  font-size: var(--fs-5xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-none);
+  font-variant-numeric: tabular-nums;
+}
+.uuid {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--text-tertiary);
+  letter-spacing: -0.01em;
 }
